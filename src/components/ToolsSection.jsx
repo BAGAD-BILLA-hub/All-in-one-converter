@@ -31,7 +31,7 @@ function ToolsSection({ search }) {
             className={`px-6 py-3 rounded-xl text-sm font-medium transition-colors cursor-pointer ${
               category === item
                 ? "bg-blue-600 text-white shadow-md"
-                : "bg-white text-slate-600 border border-slate-200 hover:bg-blue-50"
+                : "bg-white text-slate-600 border border-slate-200 hover:bg-blue-50 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-800"
             }`}
           >
             {item}
@@ -40,11 +40,11 @@ function ToolsSection({ search }) {
       </div>
 
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold text-slate-900">
+        <h2 className="text-2xl font-bold text-slate-900 dark:text-slate-100">
           {category === "All Tools" ? "All Conversion Tools" : `${category} Tools`}
         </h2>
 
-        <span className="text-sm text-slate-500">
+        <span className="text-sm text-slate-500 dark:text-slate-300">
           {filteredTools.length} tools
         </span>
       </div>
@@ -56,7 +56,7 @@ function ToolsSection({ search }) {
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 text-slate-500">
+        <div className="text-center py-16 text-slate-500 dark:text-slate-300">
           No tools found. Try searching for something else.
         </div>
       )}
