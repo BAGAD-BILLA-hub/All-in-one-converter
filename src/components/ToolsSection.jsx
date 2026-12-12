@@ -2,7 +2,7 @@ import { useState } from "react";
 import { tools } from "../data/tools.js";
 import ToolCard from "./ToolCard.jsx";
 
-const categories = ["All Tools", "Image", "PDF", "Document"];
+const categories = ["All Tools", ...new Set(tools.map(tool => tool.category))];
 
 function ToolsSection({ search }) {
   const [category, setCategory] = useState("All Tools");

@@ -1,51 +1,44 @@
-import { useEffect, useLayoutEffect, useState } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
-import Navbar from "./components/Navbar.jsx";
-import Hero from "./components/Hero.jsx";
-import ToolsSection from "./components/ToolsSection.jsx";
-import ImageTool from "./components/ImageTool.jsx";
+import { useState } from "react";
+import { useLocation } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import ToolsSection from "./components/ToolsSection";
+import ToolPage from "./components/ToolPage";
+import { tools } from "./data/tools";
 
 function Home() {
   const [search, setSearch] = useState("");
-  const { hash } = useLocation();
-
-  useEffect(() => {
-    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
-    else window.scrollTo(0, 0);
-  }, [hash]);
-
   return (
     <main>
       <Hero search={search} setSearch={setSearch} />
       <ToolsSection search={search} />
+      <section id="about" className="mx-auto max-w-3xl px-5 py-12 text-center">
+        <h2 className="text-2xl font-bold">About AIO Converter</h2>
+        <p className="mt-3">Convert, resize and compress images for free in your browser. Your images stay on your device. PDF and document tools are coming soon.</p>
+      </section>
     </main>
   );
 }
 
 export default function App() {
-  const [dark, setDark] = useState(() => {
-    const saved = localStorage.getItem("aio-theme");
-    return saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-  });
-
-  useLayoutEffect(() => {
-    document.documentElement.classList.toggle("dark", dark);
-  }, [dark]);
-
   function toggleTheme() {
-    localStorage.setItem("aio-theme", dark ? "light" : "dark");
-    setDark(!dark);
+    const dark = document.documentElement.classList.toggle("dark");
+    try {
+      localStorage.setItem("aio-theme", dark ? "dark" : "light");
+    } catch { /* Theme remains available without storage. */ }
   }
+
+  const { pathname } = useLocation();
+  const tool = tools.find(item => item.path && (pathname === item.path || pathname === "/tools/" + item.slug));
   return (
-    <BrowserRouter>
-      <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-        <Navbar dark={dark} onToggleTheme={toggleTheme} />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/tools/:slug" element={<ImageTool />} />
-          <Route path="*" element={<Home />} />
-        </Routes>
-      </div>
-    </BrowserRouter>
+    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <Navbar onToggleTheme={toggleTheme} />
+      {pathname === "/" ? <Home /> : tool ? <ToolPage tool={tool} /> : (
+        <main className="mx-auto max-w-2xl px-5 py-12">
+          <h1 className="text-3xl font-bold">404 — Page not found</h1>
+          <a className="mt-5 inline-block underline" href="/#tools">Browse tools</a>
+        </main>
+      )}
+    </div>
   );
 }

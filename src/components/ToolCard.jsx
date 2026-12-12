@@ -1,5 +1,4 @@
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router-dom";
 
 function ToolCard({ tool }) {
   const Icon = tool.icon;
@@ -18,17 +17,17 @@ function ToolCard({ tool }) {
           <Icon size={25} />
         </div>
 
-        <ArrowUpRight
+        {tool.path ? <ArrowUpRight
           size={20}
           className="text-slate-300 group-hover:text-blue-600 transition-colors"
-        />
+        /> : <span className="text-xs font-medium text-slate-600 dark:text-slate-300">Coming Soon</span>}
       </div>
 
       <h3 className="mt-5 text-lg font-semibold text-slate-900 dark:text-slate-100">
-        {tool.category === "Image" ? (
-          <Link to={"/tools/" + tool.slug} className="after:absolute after:inset-0 after:rounded-2xl">
+        {tool.path ? (
+          <a href={tool.path} className="after:absolute after:inset-0 after:rounded-2xl">
             {tool.name}
-          </Link>
+          </a>
         ) : tool.name}
       </h3>
 

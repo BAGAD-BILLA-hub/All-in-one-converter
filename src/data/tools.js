@@ -1,3 +1,4 @@
+import { guides } from "./guides";
 import {
   Image,
   FileText,
@@ -98,4 +99,8 @@ export const tools = [
     icon: FileText,
     color: "#2563eb",
   },
-];
+].map(tool => ({
+  ...tool,
+  guide: guides[tool.slug],
+  path: guides[tool.slug] ? "/" + tool.slug : null
+}));
